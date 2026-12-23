@@ -5,12 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <title>TogetherCinema — private watch party</title>
-  <link rel="stylesheet" href="style.css">
-  <script defer src="app.js"></script>
+  <link rel="stylesheet" href="style-v2.css">
+  <script defer src="app-v2.js"></script>
 </head>
 <body>
   <main>
     <header><div><p class="eyebrow">PRIVATE WATCH PARTY</p><h1>TogetherCinema<span>.</span></h1><p>One movie. Two screens. A direct connection.</p></div><div id="status" role="status" data-state="idle">Not connected</div></header>
+    <div class="watch-layout">
     <section class="panel player-panel" aria-label="Movie player">
       <div class="screen"><video id="movie" playsinline preload="metadata"></video><video id="remote" playsinline hidden></video><div id="empty" class="empty">Choose a role to begin.</div></div>
       <div class="controls">
@@ -23,6 +24,24 @@
       <p class="hint" id="playHint">The host plays a local file; the guest receives a live stream.</p>
       <button id="unlock" class="secondary" hidden>Enable guest playback / audio</button>
     </section>
+    <aside class="panel chat-panel" aria-label="Text and voice chat">
+      <h2>Live chat</h2>
+      <p class="hint" id="chatStatus">Connect to your friend to chat.</p>
+      <div id="chatLog" role="log" aria-live="polite" aria-label="Chat messages"></div>
+      <form id="chatForm" class="chat-form">
+        <input id="chatInput" aria-label="Chat message" placeholder="Write a message…" maxlength="1000" dir="auto" disabled>
+        <button id="chatSend" type="submit" disabled>Send</button>
+      </form>
+      <div class="voice-controls">
+        <h2>Voice chat</h2>
+        <button id="mic" class="secondary" disabled>Turn microphone on</button>
+        <p id="micStatus" class="hint" role="status">Microphone off</p>
+        <label class="volume">Friend's voice <input id="voiceVolume" type="range" min="0" max="1" value="1" step="0.05" aria-label="Friend's voice volume"></label>
+        <audio id="voiceAudio" autoplay playsinline></audio>
+        <button id="voiceUnlock" class="secondary" hidden>Enable friend's audio</button>
+      </div>
+    </aside>
+    </div>
     <section class="panel setup" aria-label="Connection setup">
       <div class="sectionhead"><h2>Connect your screens</h2><button id="reset" class="secondary" hidden>Reset session</button></div>
       <div id="roles" class="roles"><button id="hostRole">Host a movie</button><button id="guestRole" class="secondary">Join a friend</button></div>
