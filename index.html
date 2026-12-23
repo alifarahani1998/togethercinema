@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>TogetherCinema — private watch party</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header><div><p class="eyebrow">PRIVATE WATCH PARTY</p><h1>TogetherCinema<span>.</span></h1><p>One movie. Two screens. A direct connection.</p></div><div id="status" role="status" data-state="idle">Not connected</div></header>
+    <section class="panel player-panel" aria-label="Movie player">
+      <div class="screen"><video id="movie" playsinline preload="metadata"></video><video id="remote" playsinline hidden></video><div id="empty" class="empty">Choose a role to begin.</div></div>
+      <div class="controls">
+        <button id="toggle" disabled>Play</button>
+        <span id="clock">0:00 / 0:00</span>
+        <input id="seek" type="range" min="0" max="0" step="0.1" value="0" disabled aria-label="Seek in movie">
+        <label class="volume">Volume <input id="volume" type="range" min="0" max="1" value="1" step="0.05" aria-label="Local volume"></label>
+        <button id="fullscreen" class="secondary" disabled>Full screen</button>
+      </div>
+      <p class="hint" id="playHint">The host plays a local file; the guest receives a live stream.</p>
+      <button id="unlock" class="secondary" hidden>Enable guest playback / audio</button>
+    </section>
+    <section class="panel setup" aria-label="Connection setup">
+      <div class="sectionhead"><h2>Connect your screens</h2><button id="reset" class="secondary" hidden>Reset session</button></div>
+      <div id="roles" class="roles"><button id="hostRole">Host a movie</button><button id="guestRole" class="secondary">Join a friend</button></div>
+      <div id="hostSetup" hidden>
+        <label for="file">1. Choose a movie (MP4 or WebM recommended)</label>
+        <input id="file" type="file" accept="video/*,.mkv,.mp4,.webm,.mov">
+        <p id="fileStatus" class="hint">Your file stays on this device.</p>
+        <button id="offer" disabled>2. Generate invitation</button>
+      </div>
+      <div id="guestSetup" hidden>
+        <label for="offerIn">1. Paste the invitation from your friend</label>
+        <textarea id="offerIn" rows="3" spellcheck="false" placeholder="Paste invitation here"></textarea>
+        <button id="answer">2. Generate response</button>
+      </div>
+      <div id="outGroup" hidden>
+        <label id="outLabel" for="out">Connection code</label>
+        <textarea id="out" rows="3" readonly spellcheck="false"></textarea>
+        <button id="copy" class="secondary">Copy code</button>
+      </div>
+      <div id="answerGroup" hidden>
+        <label for="answerIn">4. Paste your friend's response</label>
+        <textarea id="answerIn" rows="3" spellcheck="false" placeholder="Paste response here"></textarea>
+        <button id="connect">5. Connect</button>
+      </div>
+      <p id="message" role="status" class="message"></p>
+      <details id="network"><summary>Optional network settings (before generating a code)</summary>
+        <label for="stun">STUN URL</label><input id="stun" value="stun:stun.l.google.com:19302" placeholder="stun:example.org:3478">
+        <label for="turn">TURN URL (optional, e.g. turns:example.org:443)</label><input id="turn" placeholder="turns:example.org:443">
+        <label for="turnUser">TURN username</label><input id="turnUser" autocomplete="off">
+        <label for="turnPass">TURN credential</label><input id="turnPass" type="password" autocomplete="off">
+        <p class="hint">No TURN service is provided. If direct connections fail, both users can configure their own relay before generating codes.</p>
+      </details>
+    </section>
+    <footer>Chrome / Edge recommended for the host. Share connection codes privately. No film is stored on GitHub.</footer>
+  </main>
+</body>
+</html>
