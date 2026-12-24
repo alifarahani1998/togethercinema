@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <title>TogetherCinema — private watch party</title>
-  <link rel="stylesheet" href="style-v2.css">
-  <script defer src="app-v2.js"></script>
+  <title>TogetherCinema v3 — private watch party</title>
+  <link rel="stylesheet" href="style-v3.css">
+  <script defer src="app-v3.js"></script>
 </head>
 <body>
   <main>
@@ -49,33 +49,42 @@
         <label for="file">1. Choose a movie (MP4 or WebM recommended)</label>
         <input id="file" type="file" accept="video/*,.mkv,.mp4,.webm,.mov">
         <p id="fileStatus" class="hint">Your file stays on this device.</p>
-        <button id="offer" disabled>2. Generate invitation</button>
+        <button id="offer" disabled>2. Create invitation</button>
       </div>
       <div id="guestSetup" hidden>
-        <label for="offerIn">1. Paste the invitation from your friend</label>
-        <textarea id="offerIn" rows="3" spellcheck="false" placeholder="Paste invitation here"></textarea>
-        <button id="answer">2. Generate response</button>
+        <p class="hint">Open your friend's invitation link, or import their connection file below.</p>
+        <label for="offerIn">Invitation link (optional manual entry)</label>
+        <textarea id="offerIn" rows="2" spellcheck="false" placeholder="Paste invitation link here"></textarea>
+        <label for="offerFile">Or import invitation file</label>
+        <input id="offerFile" type="file" accept=".tc3,.txt,text/plain">
+        <button id="answer">Create response</button>
       </div>
       <div id="outGroup" hidden>
-        <label id="outLabel" for="out">Connection code</label>
-        <textarea id="out" rows="3" readonly spellcheck="false"></textarea>
-        <button id="copy" class="secondary">Copy code</button>
+        <h3 id="outLabel">Share connection</h3>
+        <p id="shareHint" class="hint"></p>
+        <div class="share-actions"><button id="copy">Copy link</button><button id="saveConnection" class="secondary">Download connection file</button></div>
+        <details><summary>Show link</summary><textarea id="out" rows="3" readonly spellcheck="false" aria-label="Connection link"></textarea></details>
       </div>
       <div id="answerGroup" hidden>
-        <label for="answerIn">4. Paste your friend's response</label>
-        <textarea id="answerIn" rows="3" spellcheck="false" placeholder="Paste response here"></textarea>
-        <button id="connect">5. Connect</button>
+        <h3>Waiting for your friend</h3>
+        <p class="hint">Keep this tab open. When your friend sends the response link, open it in the same browser and browser profile. It will connect this tab automatically.</p>
+        <label for="answerIn">Or paste the response link here</label>
+        <textarea id="answerIn" rows="2" spellcheck="false" placeholder="Paste response link here"></textarea>
+        <label for="answerFile">Or import response file</label>
+        <input id="answerFile" type="file" accept=".tc3,.txt,text/plain">
+        <button id="connect">Connect manually</button>
       </div>
+      <div id="responseLanding" hidden><h3>Response received</h3><p class="hint">Sending the response to the original host tab in this browser.</p><button id="copyFallback" class="secondary">Copy response link for manual import</button><details><summary>Show response link</summary><textarea id="fallbackLink" readonly rows="3" spellcheck="false" aria-label="Response link for manual import"></textarea></details></div>
       <p id="message" role="status" class="message"></p>
-      <details id="network"><summary>Optional network settings (before generating a code)</summary>
+      <details id="network"><summary>Optional network settings (before creating a link)</summary>
         <label for="stun">STUN URL</label><input id="stun" value="stun:stun.l.google.com:19302" placeholder="stun:example.org:3478">
         <label for="turn">TURN URL (optional, e.g. turns:example.org:443)</label><input id="turn" placeholder="turns:example.org:443">
         <label for="turnUser">TURN username</label><input id="turnUser" autocomplete="off">
         <label for="turnPass">TURN credential</label><input id="turnPass" type="password" autocomplete="off">
-        <p class="hint">No TURN service is provided. If direct connections fail, both users can configure their own relay before generating codes.</p>
+        <p class="hint">No TURN service is provided. If direct connections fail, both users can configure their own relay before creating links.</p>
       </details>
     </section>
-    <footer>Chrome / Edge recommended for the host. Share connection codes privately. No film is stored on GitHub.</footer>
+    <footer>Chrome / Edge recommended for the host. Share connection links and files privately. No film is stored on GitHub.</footer>
   </main>
 </body>
 </html>
